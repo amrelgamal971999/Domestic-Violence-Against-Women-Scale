@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>مقياس العنف الأسري ضد المرأة | أخصائي التخاطب عمرو الجمل</title>
+    <style>
+        /* =========================================================
+           1. DESIGN TOKENS (same clinical palette as CARS2-ST)
+           ========================================================= */
+        :root {
+            --bg-page: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F1F5F9;
+            --border-soft: #E2E8F0;
+            --border-strong: #CBD5E1;
+
+            --primary: #0F4C5C;
+            --primary-dark: #0A3743;
+            --primary-light: #EBF4F6;
+            --primary-border: #C4DFE6;
+
+            --slate: #334155;
+            --text-main: #0F172A;
+            --text-body: #334155;
+            --text-muted: #64748B;
+
+            --sev-min: #15803D;
+            --sev-min-bg: #F0FDF4;
+            --sev-min-bd: #BBF7D0;
+
+            --sev-mod: #B45309;
+            --sev-mod-bg: #FFFBEB;
+            --sev-mod-bd: #FDE68A;
+
+            --sev-sev: #B91C1C;
+            --sev-sev-bg: #FEF2F2;
+            --sev-sev-bd: #FECACA;
+
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', Arial, system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: var(--safe-bottom);
+        }
+
+        input, select, textarea { font-family: inherit; font-size: 16px; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+        .hidden { display: none !important; }
+
+        /* =========================================================
+           2. SALAWAT STRIP, HEADER & STEPPER
+           ========================================================= */
+        .salawat-strip {
+            background: var(--primary-light);
+            border-bottom: 1px solid var(--primary-border);
+            width: 100%;
+            padding: 6px 14px;
+            padding-top: calc(6px + var(--safe-top));
+            text-align: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .app-header { background: #FFFFFF; border-bottom: 1px solid var(--border-soft); width: 100%; }
+
+        .header-inner {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+        .brand-badge {
+            width: 48px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .brand-title { font-size: 15px; font-weight: 700; color: var(--text-main); line-height: 1.35; }
+        .brand-credit { font-size: 12px; font-weight: 700; color: var(--primary); }
+
+        .saved-trigger {
+            min-height: 44px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-soft);
+            color: var(--text-main);
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .saved-badge {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 99px;
+        }
+
+        .stepper-bar { background: #FFFFFF; border-bottom: 1px solid var(--border-soft); width: 100%; }
+
+        .stepper-inner {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 8px 16px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .step-btn {
+            min-height: 44px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            background: var(--bg-page);
+            border: 1px solid var(--border-soft);
+        }
+
+        .step-btn.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border-soft);
+            color: var(--text-body);
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .step-btn.active .step-num { background: var(--primary); color: #FFFFFF; }
+
+        /* =========================================================
+           3. LAYOUT, CARDS, BUTTONS
+           ========================================================= */
+        .app-main {
+            flex: 1;
+            width: 100%;
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+        }
+
+        .stack-lg { display: flex; flex-direction: column; gap: 18px; }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--primary);
+            padding-right: 10px;
+            border-right: 4px solid var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .sub-note { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+
+        .btn {
+            min-height: 44px;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            border: 1px solid transparent;
+        }
+
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-primary { background: var(--primary); color: #FFFFFF; }
+        .btn-slate { background: var(--slate); color: #FFFFFF; }
+        .btn-outline { background: #FFFFFF; color: var(--text-main); border-color: var(--border-strong); }
+        .btn-soft { background: var(--bg-subtle); color: var(--text-main); border-color: var(--border-soft); }
+        .btn-danger-outline { background: #FFFFFF; color: var(--sev-sev); border-color: var(--sev-sev-bd); }
+
+        .actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .actions-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+        .table-wrap { width: 100%; overflow-x: auto; }
+
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            text-align: center;
+        }
+
+        .clinical-table th, .clinical-table td { padding: 8px; border: 1px solid var(--border-soft); }
+        .clinical-table th { background: var(--bg-subtle); color: var(--text-main); font-weight: 700; }
+        .text-right { text-align: right !important; }
+
+        .pill {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+
+        .pill-min { color: var(--sev-min); background: var(--sev-min-bg); border-color: var(--sev-min-bd); }
+        .pill-mod { color: var(--sev-mod); background: var(--sev-mod-bg); border-color: var(--sev-mod-bd); }
+        .pill-sev { color: var(--sev-sev); background: var(--sev-sev-bg); border-color: var(--sev-sev-bd); }
+        .pill-info { color: var(--primary); background: var(--primary-light); border-color: var(--primary-border); }
+
+        /* =========================================================
+           4. FORMS (STEP 1)
+           ========================================================= */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 44px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-main);
+            font-weight: 600;
+            outline: none;
+        }
+
+        .form-control:focus { border-color: var(--primary); }
+
+        .chip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+
+        .chip {
+            min-height: 44px;
+            border-radius: 10px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-body);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .chip.active { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+
+        .key-list { display: flex; flex-direction: column; gap: 6px; }
+
+        .key-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            font-size: 13px;
+        }
+
+        .key-val {
+            min-width: 34px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #FFFFFF;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notice {
+            border: 1px solid var(--sev-mod-bd);
+            background: var(--sev-mod-bg);
+            color: var(--sev-mod);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           5. ITEMS (STEP 2)
+           ========================================================= */
+        .progress-wrap { margin-bottom: 14px; }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-body);
+            margin-bottom: 6px;
+        }
+
+        .progress-track { height: 8px; border-radius: 99px; background: var(--border-soft); overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.3s; }
+
+        .item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .item:last-child { border-bottom: none; }
+
+        .item-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .item-num {
+            display: inline-flex;
+            min-width: 26px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 6px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            align-items: center;
+            justify-content: center;
+            margin-left: 6px;
+        }
+
+        .opt-row {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+        }
+
+        .opt-btn {
+            min-height: 44px;
+            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-body);
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .opt-btn.zero { font-size: 11.5px; }
+        .opt-btn.active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+
+        .opt-head {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin-bottom: 6px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-block { margin-top: 4px; }
+
+        /* =========================================================
+           6. RESULTS (STEP 3)
+           ========================================================= */
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .score-box {
+            border: 1px solid var(--primary-border);
+            background: var(--primary-light);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .score-box .big { font-size: 26px; font-weight: 700; color: var(--primary); line-height: 1.2; }
+        .score-box .lbl { font-size: 12.5px; font-weight: 700; color: var(--text-body); margin-top: 4px; }
+
+        .interp { font-size: 13px; color: var(--text-body); line-height: 1.9; }
+
+        .toast {
+            position: fixed;
+            bottom: calc(20px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-main);
+            color: #FFFFFF;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 100;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-box {
+            background: #FFFFFF;
+            border-radius: 14px;
+            padding: 18px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .saved-card {
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .print-sheet { display: none; }
+
+        /* =========================================================
+           7. FOOTER
+           ========================================================= */
+        .app-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 16px;
+            border-top: 1px solid var(--border-soft);
+            background: #FFFFFF;
+        }
+
+        /* =========================================================
+           8. PRINT
+           ========================================================= */
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #FFFFFF; }
+            .app-main { max-width: 100%; padding: 0; }
+            .card { border: none; padding: 0; }
+            .print-sheet { display: block; }
+            .toast { display: none !important; }
+            .clinical-table th, .clinical-table td { font-size: 11px; padding: 4px; }
+        }
+
+        .report-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px solid var(--primary-border); }
+        .report-title { font-size: 18px; font-weight: 700; color: var(--primary); line-height: 1.3; }
+        .report-info { margin-bottom: 14px; }
+        .report-info th { width: 22%; }
+        ul.interp, ol.interp { padding-right: 22px; margin: 6px 0 10px; }
+        ul.interp li, ol.interp li { margin-bottom: 6px; }
+        .signature-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; font-size: 13px; font-weight: 700; color: var(--text-body); flex-wrap: wrap; }
+
+        @media print {
+            .stepper-bar, .app-header, .salawat-strip, .app-footer, .no-print,
+            #step-3 > .card:not(.report-card), #step-3 > .notice { display: none !important; }
+            .report-card { border: none; padding: 0; }
+            .report-info th, .report-info td { font-size: 12px; }
+        }
+
+        @media (max-width: 560px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .score-grid { grid-template-columns: 1fr; }
+            .opt-btn { font-size: 12.5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="salawat-strip no-print">اللهم صلِّ وسلِّم على نبينا محمد ﷺ</div>
+
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="brand-wrap">
+                <div class="brand-badge">عنف<br>أسري</div>
+                <div>
+                    <div class="brand-title">مقياس العنف الأسري ضد المرأة</div>
+                    <div class="brand-credit">أخصائي التخاطب عمرو الجمل</div>
+                </div>
+            </div>
+            <button type="button" class="saved-trigger" onclick="openSavedModal()">
+                الحالات المحفوظة <span class="saved-badge" id="saved-count-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="stepper-bar no-print">
+        <div class="stepper-inner">
+            <button type="button" class="step-btn active" id="step-btn-1" onclick="goToStep(1)"><span class="step-num">1</span>بيانات الحالة</button>
+            <button type="button" class="step-btn" id="step-btn-2" onclick="goToStep(2)"><span class="step-num">2</span>تطبيق المقياس</button>
+            <button type="button" class="step-btn" id="step-btn-3" onclick="goToStep(3)"><span class="step-num">3</span>النتائج والطباعة</button>
+        </div>
+    </div>
+
+    <main class="app-main">
+
+        <!-- ========== STEP 1 ========== -->
+        <section id="step-1" class="stack-lg">
+
+            <div class="card">
+                <div class="section-title">بيانات الحالة</div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="st-name">الاسم أو الرمز</label>
+                        <input type="text" id="st-name" class="form-control" placeholder="مثال: م. س">
+                    </div>
+                    <div class="form-group">
+                        <label for="st-age">العمر (بالسنوات)</label>
+                        <input type="number" id="st-age" class="form-control" min="0" max="120" placeholder="مثال: 32">
+                    </div>
+                    <div class="form-group">
+                        <label for="st-date">تاريخ التطبيق</label>
+                        <input type="date" id="st-date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="st-eval">اسم الباحث / الأخصائي</label>
+                        <input type="text" id="st-eval" class="form-control" value="أخصائي التخاطب عمرو الجمل">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>العنف من قبل (يمكن اختيار أكثر من خيار)</label>
+                    <div class="chip-grid" id="perp-grid"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="section-title">تعليمات المقياس</div>
+                <p class="interp" style="margin-bottom:12px;">
+                    عزيزتي: فيما يلي مجموعة من الأسئلة المتعلقة بالعنف الأسري ضد المرأة، مع العلم بأن المعلومات ستكون سرية لدى الباحث، وعليه نرجو التقيد بالإجابة.
+                </p>
+                <div class="section-title" style="font-size:14px;">الإجابة هي:</div>
+                <div class="key-list">
+                    <div class="key-row"><span class="key-val">0</span>لم يحدث ذلك</div>
+                    <div class="key-row"><span class="key-val">1</span>مرة خلال السنة الماضية</div>
+                    <div class="key-row"><span class="key-val">2</span>مرتين خلال السنة الماضية</div>
+                    <div class="key-row"><span class="key-val">3</span>من 3 إلى 5 مرات في السنة الماضية</div>
+                    <div class="key-row"><span class="key-val">4</span>من 6 إلى 10 مرات في السنة الماضية</div>
+                    <div class="key-row"><span class="key-val">5</span>من 11 إلى 20 مرة في السنة الماضية</div>
+                    <div class="key-row"><span class="key-val">6</span>أكثر من 20 مرة في السنة الماضية</div>
+                    <div class="key-row"><span class="key-val">7</span>ليس خلال السنة الماضية لكنه حصل قبل ذلك</div>
+                </div>
+            </div>
+
+            <div class="notice">
+                تنبيه: الرمز 7 لا يُحتسب ضمن درجة السنة الماضية، ويُسجَّل فقط كخبرة سابقة. المقياس أداة مساعدة، والتفسير السريري يكون بيد الأخصائي مع مراعاة السياق.
+            </div>
+
+            <div class="card">
+                <div class="actions-row">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-soft" onclick="startNewCase()">حالة جديدة</button>
+                        <button type="button" class="btn btn-outline" onclick="fillDemoCase()">تعبئة تجريبية سريعة</button>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-primary" onclick="goToStep(2)">بدء التطبيق</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 2 ========== -->
+        <section id="step-2" class="stack-lg hidden">
+            <div class="card">
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span>تمت الإجابة على <strong id="answered-count">0</strong> من <strong id="total-count">33</strong> بنداً</span>
+                        <span id="progress-pct">0%</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                </div>
+                <div class="opt-head" aria-hidden="true">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>صفر</span>
+                </div>
+                <div id="items-container"></div>
+            </div>
+
+            <div class="card">
+                <div class="actions-row">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-outline" onclick="goToStep(1)">رجوع</button>
+                        <button type="button" class="btn btn-soft" onclick="saveCurrentCase()">حفظ الحالة</button>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-primary" onclick="goToStep(3)">عرض النتائج</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== STEP 3 ========== -->
+        <section id="step-3" class="stack-lg hidden">
+            <div id="results-missing" class="notice hidden"></div>
+
+            <div class="card report-card" id="final-report">
+                <div class="report-head">
+                    <div class="brand-badge">عنف<br>أسري</div>
+                    <div>
+                        <div class="report-title">التقرير النهائي</div>
+                        <div class="sub-note" style="margin:0;">مقياس العنف الأسري ضد المرأة</div>
+                    </div>
+                </div>
+                <div id="report-body"></div>
+            </div>
+
+            <div class="card" id="results-card">
+                <div class="section-title">ملخص النتائج</div>
+                <div class="score-grid">
+                    <div class="score-box">
+                        <div class="big" id="res-total">0</div>
+                        <div class="lbl" id="res-total-lbl">الدرجة الكلية للسنة الماضية من 198</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="big" id="res-exposed">0</div>
+                        <div class="lbl">بنود تعرضت لها خلال السنة الماضية من 33</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="big" id="res-lifetime">0</div>
+                        <div class="lbl">بنود حدثت سابقاً فقط (رمز 7)</div>
+                    </div>
+                    <div class="score-box">
+                        <div class="big" id="res-pct">0%</div>
+                        <div class="lbl">نسبة الدرجة من الحد الأقصى</div>
+                    </div>
+                </div>
+
+                <div class="table-wrap" style="margin-bottom:14px;">
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th class="text-right">المحور</th>
+                                <th>البنود</th>
+                                <th>الدرجة</th>
+                                <th>الحد الأقصى</th>
+                                <th>النسبة</th>
+                                <th>تعرض خلال السنة</th>
+                                <th>رمز 7</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-sections-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="section-title" style="font-size:14px;">مرتكب العنف</div>
+                <p class="interp" id="res-perp">لم يتم تحديد مرتكب العنف.</p>
+
+                <div class="section-title" style="font-size:14px; margin-top:14px;">قراءة النتائج</div>
+                <p class="interp">
+                    الدرجة الكلية تعكس مجموع رموز التكرار (0 إلى 6) خلال السنة الماضية. المقياس الأصلي لا يتضمن درجات قطع محددة، لذا يُفسَّر الناتج بالتشاور مع الأخصائي وفي ضوء المقابلة والسياق الإكلينيكي للحالة.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="section-title">تفاصيل الإجابات</div>
+                <div class="table-wrap">
+                    <table class="clinical-table">
+                        <thead>
+                            <tr>
+                                <th>م</th>
+                                <th class="text-right">البند</th>
+                                <th>الرمز</th>
+                                <th>الدرجة المحتسبة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="res-items-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card no-print">
+                <div class="actions-row">
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-outline" onclick="goToStep(2)">تعديل الإجابات</button>
+                        <button type="button" class="btn btn-soft" onclick="saveCurrentCase()">حفظ الحالة</button>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-slate" onclick="window.print()">طباعة / حفظ PDF</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="app-footer no-print">
+        بصيرة — مبادرة أخصائي التخاطب عمرو الجمل • مجانية بالكامل لوجه الله تعالى
+    </footer>
+
+    <div id="saved-modal" class="modal-backdrop hidden no-print" onclick="if(event.target===this) closeSavedModal()">
+        <div class="modal-box">
+            <div class="actions-row" style="margin-bottom:12px;">
+                <div class="section-title" style="margin:0;">الحالات المحفوظة</div>
+                <button type="button" class="btn btn-soft" style="min-height:36px; padding:6px 12px;" onclick="closeSavedModal()">إغلاق</button>
+            </div>
+            <div id="saved-cases-list"></div>
+        </div>
+    </div>
+
+<script>
+    /* =========================================================
+       ITEMS (33 بنداً مرتبة تسلسلياً، المقياس الورقي يكرر الرقم 7)
+       ========================================================= */
+    const SECTIONS = [
+        {
+            title: 'المفاوضات',
+            items: [
+                'أظهر للمعنف في الحياة بأنني أهتم به.',
+                'أظهر الاحترام لمشاعره.',
+                'أقول له بأننا نستطيع أن نحل المشكلة.',
+                'أشرح له وجهة نظري الخلافية مع زوجي.',
+                'أقترح بعض الحلول الوسط.',
+                'أوافق على محاولة إيجاد حل للمشكلة.',
+                'أوافق على الحلول المقترحة منه.'
+            ]
+        },
+        {
+            title: 'العدوان النفسي',
+            items: [
+                'المعنف يهينني ويشتمني.',
+                'يصرخ على بأعلى صوته.',
+                'أترك الغرفة أو البيت عند المشاجرة والنقاش الحاد.',
+                'يفعل أشياء تغيظني في الحياة.',
+                'يعايرني بأنني قبيحة وسمينة.',
+                'يكسر ويدمر أشياء تخصني.',
+                'يتهمني بأنني تعيسة.',
+                'يهددني بالضرب أو يرميني بأشياء في البيت.'
+            ]
+        },
+        {
+            title: 'العراك الجسدي',
+            items: [
+                'يرمي على أشياء.',
+                'يلوي يدي أو شعري.',
+                'يدفعني ويسحبني.',
+                'يمسكني من تلابيب ملابسي عند المشاجرة.',
+                'يصفعني.'
+            ]
+        },
+        {
+            title: 'عنف جسدي شديد',
+            items: [
+                'يستخدم السلاح الناري والسكين ضدي.',
+                'يقوم بقرصي ولكمي.',
+                'يقوم بخنقي.',
+                'يقوم بحشري اتجاه الحائط.',
+                'يقوم بضربي.',
+                'يقوم بحرقي وكيي بالنار.',
+                'يقوم بركلي برجله.'
+            ]
+        },
+        {
+            title: 'الإصابة الجسدية',
+            items: [
+                'لقد راجعت الطبيب نتيجة للإصابة في المشاجرة.',
+                'لقد احتجت للذهاب للطبيب ولكنه لم يأخذني نتيجة المشاجرة.',
+                'لقد شعرت بالألم الجسدي في اليوم التالي للإصابة الناتجة عن المشاجرة.',
+                'لقد أصبحت الكدمات والخدوش والجروح وصمة على جسدي نتيجة للإصابة من المشاجرة.',
+                'لقد أصبت بكسور نتيجة للمشاجرة.',
+                'لقد فقدت الوعي عندما تلقيت ضربة على رأسي أثناء المشاجرة.'
+            ]
+        }
+    ];
+
+    const ITEMS = [];
+    SECTIONS.forEach((sec, si) => {
+        sec.items.forEach(text => {
+            ITEMS.push({ id: ITEMS.length + 1, text, sectionIndex: si });
+        });
+    });
+    const TOTAL = ITEMS.length; // 33
+    const MAX_PER_ITEM = 6;     // الدرجة القصوى للسنة الماضية
+
+    const PERPETRATORS = ['الزوج', 'الأب', 'الأخ', 'العم', 'الخال', 'الحمى', 'السلف'];
+    const CASES_KEY = 'fvs_saved_cases_v1';
+
+    const OPTION_ORDER = [1, 2, 3, 4, 5, 6, 7, 0]; // ترتيب الورقة من اليمين إلى اليسار
+
+    const state = { scores: {}, perp: [] };
+
+    /* ---------- Build UI ---------- */
+    function buildPerpetrators() {
+        document.getElementById('perp-grid').innerHTML = PERPETRATORS.map(p =>
+            `<button type="button" class="chip" data-p="${p}" onclick="togglePerp('${p}')">${p}</button>`
+        ).join('');
+    }
+
+    function togglePerp(p) {
+        const idx = state.perp.indexOf(p);
+        if (idx >= 0) state.perp.splice(idx, 1); else state.perp.push(p);
+        document.querySelectorAll('#perp-grid .chip').forEach(c =>
+            c.classList.toggle('active', state.perp.includes(c.dataset.p))
+        );
+    }
+
+    function buildItems() {
+        const container = document.getElementById('items-container');
+        let html = '';
+        SECTIONS.forEach((sec, si) => {
+            html += `<div class="section-block"><div class="section-title">${sec.title}</div>`;
+            ITEMS.filter(it => it.sectionIndex === si).forEach(it => {
+                html += `
+                    <div class="item" id="item-${it.id}">
+                        <div class="item-text"><span class="item-num">${it.id}</span>${it.text}</div>
+                        <div class="opt-row">
+                            ${OPTION_ORDER.map(v => `
+                                <button type="button" class="opt-btn ${v === 0 ? 'zero' : ''}" data-v="${v}"
+                                    onclick="setScore(${it.id}, ${v})">${v === 0 ? 'صفر' : v}</button>
+                            `).join('')}
+                        </div>
+                    </div>`;
+            });
+            html += `</div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function setScore(id, v) {
+        state.scores[id] = v;
+        document.querySelectorAll(`#item-${id} .opt-btn`).forEach(b =>
+            b.classList.toggle('active', Number(b.dataset.v) === v)
+        );
+        updateProgress();
+    }
+
+    function answeredCount() {
+        return Object.keys(state.scores).filter(k => Number.isInteger(state.scores[k])).length;
+    }
+
+    function updateProgress() {
+        const n = answeredCount();
+        document.getElementById('answered-count').textContent = n;
+        document.getElementById('total-count').textContent = TOTAL;
+        const pct = Math.round((n / TOTAL) * 100);
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('progress-fill').style.width = pct + '%';
+    }
+
+    /* ---------- Navigation ---------- */
+    function goToStep(n) {
+        if (n === 3 && answeredCount() < TOTAL) {
+            const missing = ITEMS.filter(it => !Number.isInteger(state.scores[it.id]));
+            showMissing(missing);
+            goToStep(2);
+            const first = document.getElementById('item-' + missing[0].id);
+            if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`باقي ${missing.length} بند بدون إجابة`, '#B45309');
+            return;
+        }
+        [1, 2, 3].forEach(i => {
+            document.getElementById('step-' + i).classList.toggle('hidden', i !== n);
+            document.getElementById('step-btn-' + i).classList.toggle('active', i === n);
+        });
+        if (n === 2) { buildItems(); restoreAnswers(); updateProgress(); }
+        if (n === 3) renderResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restoreAnswers() {
+        Object.keys(state.scores).forEach(id => {
+            const v = state.scores[id];
+            document.querySelectorAll(`#item-${id} .opt-btn`).forEach(b =>
+                b.classList.toggle('active', Number(b.dataset.v) === v)
+            );
+        });
+    }
+
+    function showMissing(missing) {
+        const box = document.getElementById('results-missing');
+        box.textContent = 'لا يمكن عرض النتائج قبل الإجابة على جميع البنود. البنود الناقصة: ' + missing.map(m => m.id).join('، ');
+    }
+
+    /* ---------- Scoring ---------- */
+    // الدرجة المحتسبة للسنة الماضية: الرموز 0 إلى 6 كما هي، والرمز 7 يُحسب صفراً ويُسجل كخبرة سابقة
+    function pastYearValue(v) { return (v >= 1 && v <= 6) ? v : 0; }
+
+    function computeResults() {
+        const sections = SECTIONS.map((sec, si) => {
+            const its = ITEMS.filter(it => it.sectionIndex === si);
+            let score = 0, exposed = 0, lifetime = 0;
+            its.forEach(it => {
+                const v = state.scores[it.id];
+                score += pastYearValue(v);
+                if (v >= 1 && v <= 6) exposed++;
+                if (v === 7) lifetime++;
+            });
+            return {
+                title: sec.title,
+                count: its.length,
+                score,
+                max: its.length * MAX_PER_ITEM,
+                exposed,
+                lifetime
+            };
+        });
+        const total = sections.reduce((a, s) => a + s.score, 0);
+        const max = TOTAL * MAX_PER_ITEM;
+        const exposed = sections.reduce((a, s) => a + s.exposed, 0);
+        const lifetime = sections.reduce((a, s) => a + s.lifetime, 0);
+        return { sections, total, max, exposed, lifetime, pct: Math.round((total / max) * 100) };
+    }
+
+    function optionLabel(v) {
+        const map = {
+            0: 'لم يحدث',
+            1: 'مرة',
+            2: 'مرتين',
+            3: '3 إلى 5 مرات',
+            4: '6 إلى 10 مرات',
+            5: '11 إلى 20 مرة',
+            6: 'أكثر من 20 مرة',
+            7: 'ليس في السنة الماضية (حدث سابقاً)'
+        };
+        return map[v] ?? '—';
+    }
+
+    function renderResults() {
+        const missing = ITEMS.filter(it => !Number.isInteger(state.scores[it.id]));
+        const box = document.getElementById('results-missing');
+        if (missing.length) {
+            showMissing(missing);
+            box.classList.remove('hidden');
+        } else {
+            box.classList.add('hidden');
+        }
+
+        const r = computeResults();
+        document.getElementById('res-total').textContent = r.total;
+        document.getElementById('res-total-lbl').textContent = `الدرجة الكلية للسنة الماضية من ${r.max}`;
+        document.getElementById('res-exposed').textContent = r.exposed;
+        document.getElementById('res-lifetime').textContent = r.lifetime;
+        document.getElementById('res-pct').textContent = r.pct + '%';
+
+        buildReport(r, getCaseInfo());
+
+        document.getElementById('res-sections-body').innerHTML = r.sections.map(s => {
+            const pct = s.max ? Math.round((s.score / s.max) * 100) : 0;
+            return `<tr>
+                <td class="text-right"><strong>${s.title}</strong></td>
+                <td>${s.count}</td>
+                <td><strong>${s.score}</strong></td>
+                <td>${s.max}</td>
+                <td>${pct}%</td>
+                <td>${s.exposed}</td>
+                <td>${s.lifetime}</td>
+            </tr>`;
+        }).join('') + `<tr>
+            <td class="text-right"><strong>المجموع</strong></td>
+            <td>${TOTAL}</td>
+            <td><strong>${r.total}</strong></td>
+            <td>${r.max}</td>
+            <td>${r.pct}%</td>
+            <td>${r.exposed}</td>
+            <td>${r.lifetime}</td>
+        </tr>`;
+
+        document.getElementById('res-perp').textContent = state.perp.length
+            ? 'الأشخاص المذكورون: ' + state.perp.join('، ')
+            : 'لم يتم تحديد مرتكب العنف.';
+
+        document.getElementById('res-items-body').innerHTML = ITEMS.map(it => {
+            const v = state.scores[it.id];
+            const has = Number.isInteger(v);
+            return `<tr>
+                <td>${it.id}</td>
+                <td class="text-right">${it.text}</td>
+                <td>${has ? (v === 0 ? 'صفر' : v) : '—'}</td>
+                <td>${has ? pastYearValue(v) : '—'}</td>
+            </tr>`;
+        }).join('');
+    }
+
+    /* ---------- Case info & saving ---------- */
+    function getCaseInfo() {
+        return {
+            name: document.getElementById('st-name').value.trim() || 'غير محدد',
+            age: document.getElementById('st-age').value || '',
+            date: document.getElementById('st-date').value || new Date().toISOString().split('T')[0],
+            evaluator: document.getElementById('st-eval').value.trim() || 'أخصائي التخاطب عمرو الجمل'
+        };
+    }
+
+    function fillInfo(info) {
+        document.getElementById('st-name').value = info.name === 'غير محدد' ? '' : info.name;
+        document.getElementById('st-age').value = info.age || '';
+        document.getElementById('st-date').value = info.date || '';
+        document.getElementById('st-eval').value = info.evaluator || 'أخصائي التخاطب عمرو الجمل';
+    }
+
+    function getSavedCases() {
+        try { return JSON.parse(localStorage.getItem(CASES_KEY) || '[]'); }
+        catch (e) { return []; }
+    }
+
+    function updateSavedCount() {
+        document.getElementById('saved-count-badge').textContent = getSavedCases().length;
+    }
+
+    function saveCurrentCase() {
+        const info = getCaseInfo();
+        const list = getSavedCases();
+        list.unshift({
+            id: Date.now(),
+            info,
+            scores: { ...state.scores },
+            perp: [...state.perp],
+            total: computeResults().total
+        });
+        try {
+            localStorage.setItem(CASES_KEY, JSON.stringify(list));
+            updateSavedCount();
+            showToast(`تم حفظ حالة "${info.name}"`, '#15803D');
+        } catch (e) {
+            showToast('تعذر الحفظ في هذا المتصفح', '#B91C1C');
+        }
+    }
+
+    function openSavedModal() {
+        const list = getSavedCases();
+        const container = document.getElementById('saved-cases-list');
+        if (!list.length) {
+            container.innerHTML = `<div style="text-align:center; padding:28px 10px; color:var(--text-muted); font-size:13.5px; font-weight:700;">لا توجد حالات محفوظة حالياً</div>`;
+        } else {
+            container.innerHTML = list.map(c => `
+                <div class="saved-card">
+                    <div style="margin-bottom:8px;">
+                        <div style="font-size:14px; font-weight:700;">${escapeHtml(c.info.name)}</div>
+                        <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(c.info.date)} • الدرجة: <strong>${c.total}</strong></div>
+                    </div>
+                    <div class="actions-group">
+                        <button type="button" class="btn btn-primary" style="flex:1; min-height:36px; padding:6px 10px; font-size:12px;" onclick="loadSavedCase(${c.id})">استرجاع</button>
+                        <button type="button" class="btn btn-danger-outline" style="min-height:36px; padding:6px 12px; font-size:12px;" onclick="deleteSavedCase(${c.id})">حذف</button>
+                    </div>
+                </div>`).join('');
+        }
+        document.getElementById('saved-modal').classList.remove('hidden');
+    }
+
+    function closeSavedModal() {
+        document.getElementById('saved-modal').classList.add('hidden');
+    }
+
+    function loadSavedCase(id) {
+        const rec = getSavedCases().find(c => c.id === id);
+        if (!rec) return;
+        fillInfo(rec.info);
+        state.scores = { ...(rec.scores || {}) };
+        state.perp = [...(rec.perp || [])];
+        syncPerpChips();
+        closeSavedModal();
+        showToast(`تم استرجاع حالة "${rec.info.name}"`, '#0F4C5C');
+        goToStep(2);
+    }
+
+    function deleteSavedCase(id) {
+        const updated = getSavedCases().filter(c => c.id !== id);
+        localStorage.setItem(CASES_KEY, JSON.stringify(updated));
+        updateSavedCount();
+        openSavedModal();
+        showToast('تم حذف الحالة');
+    }
+
+    function startNewCase() {
+        ['st-name', 'st-age'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('st-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('st-eval').value = 'أخصائي التخاطب عمرو الجمل';
+        state.scores = {};
+        state.perp = [];
+        syncPerpChips();
+        showToast('تم بدء حالة جديدة');
+        goToStep(1);
+    }
+
+    function syncPerpChips() {
+        document.querySelectorAll('#perp-grid .chip').forEach(c =>
+            c.classList.toggle('active', state.perp.includes(c.dataset.p))
+        );
+    }
+
+    /* ---------- Final report ---------- */
+    function buildReport(r, info) {
+        const perp = state.perp.length ? escapeHtml(state.perp.join('، ')) : 'غير محدد';
+        const pct = s => (s.max ? Math.round((s.score / s.max) * 100) : 0);
+        const ranked = [...r.sections].sort((a, b) => pct(b) - pct(a));
+        const top = ranked[0];
+
+        const sectionLines = r.sections.map(s =>
+            `<li>${s.title}: درجة ${s.score} من ${s.max} (${pct(s)}%)، وتعرضت لـ ${s.exposed} بنود خلال السنة الماضية${s.lifetime ? `، و${s.lifetime} بنود حدثت سابقاً فقط` : ''}.</li>`
+        ).join('');
+
+        const topItems = ITEMS
+            .filter(it => pastYearValue(state.scores[it.id]) > 0)
+            .sort((a, b) => pastYearValue(state.scores[b.id]) - pastYearValue(state.scores[a.id]))
+            .slice(0, 5);
+        const topList = topItems.length
+            ? `<ol class="interp">${topItems.map(it => `<li>${it.text} (${optionLabel(state.scores[it.id])})</li>`).join('')}</ol>`
+            : '<p class="interp">لم تُسجَّل بنود تعرض خلال السنة الماضية.</p>';
+
+        const physical = r.sections[2].exposed + r.sections[3].exposed;
+        const injury = r.sections[4].exposed;
+        const psych = r.sections[1].exposed;
+
+        let recs = [];
+        if (r.total === 0 && r.lifetime === 0) {
+            recs = ['لم تُسجَّل مؤشرات عنف خلال السنة الماضية، مع استمرار المتابعة حسب تقدير المختص.'];
+        } else {
+            if (physical || injury) recs.push('تقييم الأمان الفوري مع الحالة ووضع خطة أمان واضحة لها ولأطفالها إن وُجدوا، مع الإحالة إلى جهات الحماية المختصة في منطقتها.');
+            if (injury) recs.push('توثيق الإصابات طبياً، وتوجيه الحالة للفحص الطبي إن لم تكن قد راجعت الطبيب.');
+            if (psych) recs.push('دعم نفسي متخصص للحالة (إرشاد أو علاج للصدمة) حسب تقدير المختص.');
+            if (r.sections[0].score > 0) recs.push('مراجعة استراتيجيات التفاوض وحل النزاع ضمن الخطة، مع التأكيد أنها لا تُعد بديلاً عن الحماية عند وجود عنف جسدي.');
+            recs.push('إحالة الحالة للدعم الاجتماعي والقانوني المناسب عند الحاجة، ومتابعتها بعد فترة مناسبة.');
+        }
+
+        document.getElementById('report-body').innerHTML = `
+            <table class="clinical-table report-info">
+                <tr>
+                    <th class="text-right">الاسم أو الرمز</th><td>${escapeHtml(info.name)}</td>
+                    <th>العمر</th><td>${escapeHtml(info.age || 'غير محدد')}</td>
+                </tr>
+                <tr>
+                    <th class="text-right">تاريخ التطبيق</th><td>${escapeHtml(info.date)}</td>
+                    <th>الباحث</th><td>${escapeHtml(info.evaluator)}</td>
+                </tr>
+                <tr>
+                    <th class="text-right">مرتكب العنف</th><td colspan="3">${perp}</td>
+                </tr>
+            </table>
+
+            <div class="section-title">1. ملخص النتيجة</div>
+            <p class="interp">
+                بلغت الدرجة الكلية للسنة الماضية ${r.total} من ${r.max} (${r.pct}%). تعرضت الحالة لـ ${r.exposed} بنود من ${TOTAL} خلال السنة الماضية، وذُكرت ${r.lifetime} بنود حدثت قبل السنة الماضية فقط.
+                ${r.total ? `أعلى المحاور نسبة هو "${top.title}".` : ''}
+            </p>
+
+            <div class="section-title" style="margin-top:14px;">2. تحليل المحاور</div>
+            <ul class="interp">${sectionLines}</ul>
+
+            <div class="section-title" style="margin-top:14px;">3. أكثر البنود تكراراً</div>
+            ${topList}
+
+            <div class="section-title" style="margin-top:14px;">4. التوصيات المقترحة للمراجعة</div>
+            <ol class="interp">${recs.map(x => `<li>${x}</li>`).join('')}</ol>
+
+            <div class="section-title" style="margin-top:14px;">5. ملاحظات</div>
+            <p class="interp">
+                هذا التقرير مُولّد آلياً من إجابات المقياس، ويُراجعه الأخصائي قبل الاعتماد، ولا يُغني عن المقابلة السريرية والتقييم المهني. المعلومات سرية لدى الباحث. المقياس الأصلي لا يتضمن درجات قطع محددة.
+            </p>
+
+            <div class="signature-row">
+                <div>توقيع الأخصائي: ____________________</div>
+                <div>التاريخ: ____________________</div>
+            </div>`;
+    }
+
+    /* ---------- Demo fill (للمعاينة فقط) ---------- */
+    function fillDemoCase() {
+        // قيم تجريبية لكل البنود 1 إلى 33 بالترتيب، تشمل الرمز 7 لعرض الخبرة السابقة
+        const demo = [
+            2, 1, 0, 3, 1, 2, 0,          // المفاوضات (1-7)
+            4, 3, 5, 2, 1, 0, 2, 3,       // العدوان النفسي (8-15)
+            2, 1, 1, 0, 3,                // العراك الجسدي (16-20)
+            0, 1, 0, 0, 0, 1, 0,          // عنف جسدي شديد (21-27)
+            1, 0, 1, 0, 7, 0              // الإصابة الجسدية (28-33)
+        ];
+        state.scores = {};
+        demo.forEach((v, i) => { state.scores[i + 1] = v; });
+        state.perp = ['الزوج', 'الأخ'];
+        document.getElementById('st-name').value = 'حالة تجريبية';
+        document.getElementById('st-age').value = '34';
+        document.getElementById('st-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('st-eval').value = 'أخصائي التخاطب عمرو الجمل';
+        syncPerpChips();
+        showToast('تمت التعبئة التجريبية، يمكنك مراجعة النتائج', '#0F4C5C');
+        goToStep(3);
+    }
+
+    /* ---------- Utilities ---------- */
+    function showToast(msg, color) {
+        const old = document.querySelector('.toast');
+        if (old) old.remove();
+        const t = document.createElement('div');
+        t.className = 'toast no-print';
+        t.textContent = msg;
+        if (color) t.style.background = color;
+        document.body.appendChild(t);
+        setTimeout(() => t.remove(), 2600);
+    }
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    /* ---------- Init ---------- */
+    document.addEventListener('DOMContentLoaded', () => {
+        buildPerpetrators();
+        buildItems();
+        document.getElementById('st-date').value = new Date().toISOString().split('T')[0];
+        updateSavedCount();
+        updateProgress();
+    });
+</script>
+</body>
+</html>
